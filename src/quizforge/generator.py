@@ -1,10 +1,4 @@
-"""Offline helpers for building quizzes from question and answer pairs.
-
-The generator uses a mapping whose keys are prompts and whose values are
-answers. It does not call a language model or any network service.
-"""
-
-from __future__ import annotations
+﻿"""Generate flashcards and multiple-choice questions from StudyItem entries."""
 
 import random
 from collections.abc import Mapping
@@ -20,16 +14,12 @@ MultipleChoiceQuestion: TypeAlias = dict[str, str | list[str]]
 
 @dataclass
 class Flashcard:
-    """A flashcard compatible with the repository's ``StudyItem`` parser."""
-
     front: str
     back: str
 
 
 @dataclass
 class MCQ:
-    """A multiple-choice question compatible with the repository's parser."""
-
     question: str
     options: list[str]
     answer: str
@@ -134,18 +124,18 @@ def generate_mcqs(
 
 
 def build_flashcards(items: list[StudyItem]) -> list[Flashcard]:
-    """Convert parsed study items into the project's Flashcard data class."""
+    """Convert StudyItem entries into front/back flashcards."""
     return [Flashcard(front=item.term, back=item.definition) for item in items]
 
 
 def build_mcqs(items: list[StudyItem], seed: int | None = None) -> list[MCQ]:
-    """Build simple multiple-choice questions from parsed study items."""
+    """Build simple multiple-choice questions using other items as distractors."""
     rng = random.Random(seed)
     definitions = [item.definition for item in items]
     questions: list[MCQ] = []
 
     for item in items:
-        distractors = [definition for definition in definitions if definition != item.definition]
+        distractors = [d for d in definitions if d != item.definition]
         rng.shuffle(distractors)
         options = [item.definition, *distractors[:3]]
         rng.shuffle(options)
