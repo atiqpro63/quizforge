@@ -1,0 +1,4 @@
+﻿Merge :: Combines branch history into the target branch
+Rebase :: Reapplies commits on top of another base commit
+PR :: Pull Request used to review changes before merging
+Branch :: Isolated line of development for a feature or fix

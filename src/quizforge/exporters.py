@@ -1,8 +1,9 @@
 ﻿"""Export flashcards and quizzes to JSON or Markdown."""
 
-from dataclasses import asdict
 import json
+from dataclasses import asdict
 from pathlib import Path
+
 from quizforge.generator import Flashcard, MCQ
 
 

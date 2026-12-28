@@ -7,9 +7,13 @@ answers. It does not call a language model or any network service.
 from __future__ import annotations
 
 import random
+
 from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import TypeAlias
+
+from dataclasses import dataclass
+
 
 from quizforge.parser import StudyItem
 
