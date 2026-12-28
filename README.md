@@ -1,8 +1,15 @@
 # quizforge
 
-Offline-first study quiz and flashcard toolkit for BS Data Science group lab work.
+![CI](https://github.com/atiqpro63/quizforge/actions/workflows/ci.yml/badge.svg)
+![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 
-## Workflow
-- Create a feature branch from main in VS Code.
-- Commit scoped changes and open a Pull Request to main.
-- Pull main after merges to stay in sync.
+Offline-first Python CLI toolkit that turns plain-text study notes (`term :: definition`) into flashcards and multiple-choice quizzes.
+
+## Quick Start
+
+```bash
+git clone [https://github.com/atiqpro63/quizforge.git](https://github.com/atiqpro63/quizforge.git)
+cd quizforge
+pip install -e .
+quizforge examples/sample_notes.txt
