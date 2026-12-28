@@ -8,11 +8,31 @@ from __future__ import annotations
 
 import random
 from collections.abc import Mapping
+from dataclasses import dataclass
 from typing import TypeAlias
 
+from quizforge.parser import StudyItem
+
 StudyMaterial: TypeAlias = Mapping[str, str]
-Flashcard: TypeAlias = dict[str, str]
+FlashcardData: TypeAlias = dict[str, str]
 MultipleChoiceQuestion: TypeAlias = dict[str, str | list[str]]
+
+
+@dataclass
+class Flashcard:
+    """A flashcard compatible with the repository's ``StudyItem`` parser."""
+
+    front: str
+    back: str
+
+
+@dataclass
+class MCQ:
+    """A multiple-choice question compatible with the repository's parser."""
+
+    question: str
+    options: list[str]
+    answer: str
 
 
 def _normalize_material(study_material: StudyMaterial) -> list[tuple[str, str]]:
@@ -33,7 +53,7 @@ def _normalize_material(study_material: StudyMaterial) -> list[tuple[str, str]]:
     return pairs
 
 
-def generate_flashcards(study_material: StudyMaterial) -> list[Flashcard]:
+def generate_flashcards(study_material: StudyMaterial) -> list[FlashcardData]:
     """Return flashcards from a mapping of front text to back text.
 
     Input order is preserved. Leading and trailing whitespace is removed from
@@ -110,4 +130,30 @@ def generate_mcqs(
             }
         )
 
+    return questions
+
+
+def build_flashcards(items: list[StudyItem]) -> list[Flashcard]:
+    """Convert parsed study items into the project's Flashcard data class."""
+    return [Flashcard(front=item.term, back=item.definition) for item in items]
+
+
+def build_mcqs(items: list[StudyItem], seed: int | None = None) -> list[MCQ]:
+    """Build simple multiple-choice questions from parsed study items."""
+    rng = random.Random(seed)
+    definitions = [item.definition for item in items]
+    questions: list[MCQ] = []
+
+    for item in items:
+        distractors = [definition for definition in definitions if definition != item.definition]
+        rng.shuffle(distractors)
+        options = [item.definition, *distractors[:3]]
+        rng.shuffle(options)
+        questions.append(
+            MCQ(
+                question=f"What best defines '{item.term}'?",
+                options=options,
+                answer=item.definition,
+            )
+        )
     return questions
