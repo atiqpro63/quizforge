@@ -1,23 +1,16 @@
-"""Offline helpers for building quizzes from question and answer pairs.
-
-The generator uses a mapping whose keys are prompts and whose values are
-answers. It does not call a language model or any network service.
-"""
+"""Generate flashcards and multiple-choice questions from StudyItem entries."""
 
 from __future__ import annotations
 
 import random
-
 from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import TypeAlias
 
-from dataclasses import dataclass
-
-
 from quizforge.parser import StudyItem
 
 StudyMaterial: TypeAlias = Mapping[str, str]
+
 FlashcardData: TypeAlias = dict[str, str]
 MultipleChoiceQuestion: TypeAlias = dict[str, str | list[str]]
 
