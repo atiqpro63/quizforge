@@ -2,6 +2,7 @@
 
 import argparse
 from pathlib import Path
+
 from quizforge.exporters import to_json, to_markdown
 from quizforge.generator import build_flashcards, build_mcqs
 from quizforge.parser import parse_qa_lines
@@ -9,7 +10,9 @@ from quizforge.parser import parse_qa_lines
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate study decks offline.")
-    parser.add_argument("input_file", type=Path, help="Path to text file with term :: definition lines")
+    parser.add_argument(
+        "input_file", type=Path, help="Path to text file with term :: definition lines"
+    )
     parser.add_argument("--out-json", type=Path, help="Optional JSON output path")
     parser.add_argument("--out-md", type=Path, help="Optional Markdown output path")
     args = parser.parse_args()
