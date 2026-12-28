@@ -7,7 +7,6 @@ from pathlib import Path
 from quizforge.generator import MCQ, Flashcard
 
 
-
 def to_json(cards: list[Flashcard], mcqs: list[MCQ], out_path: Path) -> None:
     """Write flashcards and MCQs to a JSON file."""
     payload = {
