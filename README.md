@@ -1,2 +1,8 @@
 # quizforge
-quizforge is an open-source study-tool concept (and the name of several community projects across GitHub, Anki, and the web) that turns raw study material—such as Markdown notes, CSV glossaries, lecture text, or uploaded documents—into practice quizzes, flashcards, and review summaries.
+
+Offline-first study quiz and flashcard toolkit for BS Data Science group lab work.
+
+## Workflow
+- Create a feature branch from main in VS Code.
+- Commit scoped changes and open a Pull Request to main.
+- Pull main after merges to stay in sync.
