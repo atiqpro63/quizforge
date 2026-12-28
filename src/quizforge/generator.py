@@ -1,7 +1,8 @@
 ﻿"""Generate flashcards and multiple-choice questions from StudyItem entries."""
 
-from dataclasses import dataclass
 import random
+from dataclasses import dataclass
+
 from quizforge.parser import StudyItem
 
 
